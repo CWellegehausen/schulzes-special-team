@@ -141,4 +141,39 @@ body{padding-bottom:48px}
 </script>
 
 
+
+<style>
+#sst-christmas-popup{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;background:#020805d9;backdrop-filter:blur(5px)}
+#sst-christmas-popup.is-visible{display:flex}
+#sst-christmas-popup .christmas-card{position:relative;width:min(560px,100%);padding:38px 28px 32px;text-align:center;background:linear-gradient(145deg,#123c2a,#081b13);border:2px solid #c6a75e;box-shadow:0 24px 80px #000b;color:#f4f4ee}
+#sst-christmas-popup .christmas-card:before{content:'✦  ✧  ✦';display:block;color:#d9bd79;font-size:22px;letter-spacing:12px;margin-bottom:16px}
+#sst-christmas-popup h2{margin:0 30px 18px;font-size:clamp(25px,6vw,38px);line-height:1.12;color:#f1d58d}
+#sst-christmas-popup p{margin:0 auto 18px;max-width:420px;font-size:17px;line-height:1.55}
+#sst-christmas-popup .christmas-thanks{font-weight:800;color:#fff}
+#sst-christmas-popup .christmas-close{position:absolute;top:10px;right:13px;border:0;background:transparent;color:#fff;font-size:28px;line-height:1;cursor:pointer}
+#sst-christmas-popup .christmas-flourish{color:#d9bd79;font-size:23px;margin-top:18px}
+</style>
+<div id="sst-christmas-popup" role="dialog" aria-modal="true" aria-labelledby="sst-christmas-title">
+ <div class="christmas-card">
+  <button class="christmas-close" type="button" aria-label="Schließen">×</button>
+  <h2 id="sst-christmas-title">🎄 Frohe Weihnachten, SST-Family! ✨</h2>
+  <p>Schulze’s Special Team wünscht euch ein zauberhaftes Weihnachtsfest voller Liebe, Freude und besinnlicher Momente mit euren Liebsten.</p>
+  <p class="christmas-thanks">Danke, dass ihr Teil unserer Familie seid!</p>
+  <div class="christmas-flourish">✦ ❄ ✦</div>
+ </div>
+</div>
+<script>
+(function(){
+ const popup=document.getElementById('sst-christmas-popup');
+ if(!popup)return;
+ const close=popup.querySelector('.christmas-close');
+ try{if(sessionStorage.getItem('sst-christmas-popup-2026'))return;}catch(e){}
+ const hide=()=>{popup.classList.remove('is-visible');try{sessionStorage.setItem('sst-christmas-popup-2026','1');}catch(e){}};
+ close.addEventListener('click',hide);
+ popup.addEventListener('click',e=>{if(e.target===popup)hide();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&popup.classList.contains('is-visible'))hide();});
+ window.addEventListener('load',()=>setTimeout(()=>popup.classList.add('is-visible'),700));
+})();
+</script>
+
 </body></html>
